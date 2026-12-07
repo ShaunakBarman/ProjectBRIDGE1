@@ -431,14 +431,9 @@
     </div>
   </main>
 
-  <!-- FOREGROUND PANORAMIC WIPE LAYERS (Desktop Only: z-index 30) -->
-  <div class="panorama-stage fg-stage" id="fgStage">
-    <div class="panorama-group night-group" id="nightFgGroup">
-      <div class="pano-layer fg-pano-layer" data-speed="20" style="background-image: url('assets/trees-near.png');"></div>
-    </div>
-    <div class="panorama-group day-group" id="dayFgGroup">
-      <div class="pano-layer fg-pano-layer" data-speed="20" style="background-image: url('assets/clouds-near.png');"></div>
-    </div>
+{/* FOREGROUND SLIDING ELEMENT (ON TOP OF SLIDES: z-index 30) */}
+  <div class="sliding-foreground-stage">
+    <div class="sliding-trunk" id="slidingTrunk"></div>
   </div>
 
   <script src="script.js"></script>
