@@ -1,12 +1,12 @@
 /* =========================================================
-   PROJECT BRIDGE — FOREGROUND TREE WIPE & FULL-WIDTH PANORAMA
+   PROJECT BRIDGE — FLUID RESPONSIVE STYLING & INFINITE PANORAMA
    ========================================================= */
 
 :root {
   --bg-top: #020617;
   --bg-mid: #09132b;
   --bg-bot: #0f1f3d;
-  --glass-bg: rgba(11, 20, 38, 0.88);
+  --glass-bg: rgba(11, 20, 38, 0.90);
   --glass-border: rgba(56, 189, 248, 0.28);
   --glass-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
   --text-main: #f8fafc;
@@ -22,7 +22,7 @@
   --bg-top: #1d4ed8;
   --bg-mid: #3b82f6;
   --bg-bot: #bae6fd;
-  --glass-bg: rgba(255, 255, 255, 0.90);
+  --glass-bg: rgba(255, 255, 255, 0.92);
   --glass-border: rgba(2, 132, 199, 0.30);
   --glass-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
   --text-main: #0f172a;
@@ -69,7 +69,7 @@ html, body {
 .minimal-theme-btn:hover { transform: scale(1.08); border-color: var(--accent); }
 
 /* =========================================================
-   PANORAMIC STAGES (BACKGROUND z-index 1 & FOREGROUND z-index 30)
+   PANORAMIC STAGES
    ========================================================= */
 .panorama-stage {
   position: fixed;
@@ -79,7 +79,7 @@ html, body {
 }
 
 .bg-stage { z-index: 1; }
-.fg-stage { z-index: 30; } /* Sits ON TOP of slides to wipe them */
+.fg-stage { z-index: 30; }
 
 .panorama-group {
   position: absolute;
@@ -96,20 +96,30 @@ html, body {
   top: 0;
   left: 0;
   height: 100vh;
-  width: max-content; /* Expands dynamically to match full panoramic image width */
+  width: max-content;
   transition: transform 4.2s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .pano-layer img {
   height: 100vh;
-  width: auto; /* Preserves exact panoramic aspect ratio for any width */
+  width: auto;
   max-width: none;
   display: block;
 }
 
+/* Foreground Infinite Tiling Layer */
+.fg-pano-layer {
+  width: 500vw;
+  left: -200vw;
+  height: 100vh;
+  background-repeat: repeat-x;
+  background-size: auto 100vh;
+  background-position: bottom left;
+}
+
 /* =========================================================
-   3D CAMERA STAGE & SLIDE TRANSITIONS (LEFT EXIT / RIGHT ENTER)
+   3D CAMERA STAGE & RESPONSIVE CARDS
    ========================================================= */
 .camera-stage {
   position: relative;
@@ -119,36 +129,35 @@ html, body {
   perspective: 2400px;
   display: grid;
   place-items: center;
-  padding: 2rem;
+  padding: 1.5rem;
 }
 
 .world-corridor {
   position: relative;
   width: 100%;
-  max-width: 880px;
+  max-width: 900px;
   height: auto;
-  min-height: 440px;
   max-height: 82vh;
   display: grid;
   place-items: center;
   transform-style: preserve-3d;
 }
 
-/* REPLACE .card-3d in style.css */
 .card-3d {
   position: absolute;
-  width: 100%;
-  max-width: 880px;
-  max-height: 75vh; /* Capped at 75% of screen height so buttons stay visible */
+  width: 90vw;
+  max-width: 900px;
+  max-height: 82vh;
   overflow-y: auto;
   background: var(--glass-bg);
   backdrop-filter: blur(26px);
   border: 1.5px solid var(--glass-border);
   border-radius: 24px;
   box-shadow: var(--glass-shadow);
-  padding: 2rem 2.2rem;
+  padding: 2rem 2.5rem;
   transform-style: preserve-3d;
   backface-visibility: hidden;
+
   opacity: 0;
   pointer-events: none;
   transform: translateX(135vw) translateZ(-600px) rotateY(-35deg) scale(0.75);
@@ -156,6 +165,7 @@ html, body {
   will-change: transform, opacity, filter;
   filter: blur(12px);
 }
+
 .card-3d.active {
   opacity: 1;
   pointer-events: auto;
@@ -165,9 +175,11 @@ html, body {
 
 .card-3d img {
   max-width: 100%;
-  height: auto;
+  max-height: 38vh;
   object-fit: contain;
   border-radius: 12px;
+  display: block;
+  margin: 0.5rem auto;
 }
 
 /* Full-Bleed Slides (1, 2, 3, 15) */
@@ -197,12 +209,11 @@ html, body {
   position: fixed;
   bottom: 2rem;
   right: 2.2rem;
-  z-index: 40; /* Above foreground wipe so buttons stay clickable */
+  z-index: 40;
   display: flex;
   gap: 0.75rem;
 }
 
-/* Embedded Form Card */
 .card-3d.form-card {
   max-width: 740px;
   padding: 1.5rem 2rem;
@@ -218,24 +229,24 @@ html, body {
   margin-top: 0.5rem;
 }
 
-/* Compact Typography & Grids */
+/* Typography & Layouts */
 .card-inner { width: 100%; }
 .center-align { text-align: center; }
 
-h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
-h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 0.4rem; }
+h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
+h3 { font-size: 0.92rem; font-weight: 700; color: var(--accent); margin-bottom: 0.35rem; }
 
-.body-txt { font-size: 0.92rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 0.95rem; }
+.body-txt { font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); margin-bottom: 0.85rem; }
 
 .badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.3rem 0.75rem;
+  padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
   background: var(--panel);
   border: 1px solid var(--glass-border);
 }
@@ -244,21 +255,21 @@ h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 
 .danger-badge { color: var(--danger); }
 .success-badge { color: var(--success); }
 
-.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-.bullet-list li { position: relative; padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.45; color: var(--text-muted); }
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.bullet-list li { position: relative; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.4; color: var(--text-muted); }
 .bullet-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 0.8rem 0; }
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.85rem; margin: 0.8rem 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.7rem 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin: 0.7rem 0; }
 
 .panel-box {
   background: var(--panel);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
 }
-.panel-box p { font-size: 0.85rem; line-height: 1.45; color: var(--text-muted); }
-.panel-box strong { display: block; font-size: 0.88rem; margin-bottom: 0.25rem; color: var(--text-main); }
+.panel-box p { font-size: 0.82rem; line-height: 1.4; color: var(--text-muted); }
+.panel-box strong { display: block; font-size: 0.85rem; margin-bottom: 0.2rem; color: var(--text-main); }
 
 .highlight-panel { border-color: var(--accent); }
 .zone-green { border-color: var(--success); }
@@ -268,30 +279,29 @@ h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 
 .stat-box {
   background: var(--panel);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 1rem;
+  border-radius: 14px;
+  padding: 0.85rem;
 }
-.stat-num { display: block; font-size: 1.65rem; font-weight: 800; color: var(--warn); line-height: 1.1; margin-bottom: 0.25rem; }
-.stat-title { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
-.stat-box p { font-size: 0.82rem; line-height: 1.4; color: var(--text-muted); }
+.stat-num { display: block; font-size: 1.5rem; font-weight: 800; color: var(--warn); line-height: 1.1; margin-bottom: 0.2rem; }
+.stat-title { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem; }
+.stat-box p { font-size: 0.78rem; line-height: 1.35; color: var(--text-muted); }
 
-/* Comparison Tables */
 .compare-table {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  margin: 0.8rem 0;
+  gap: 0.4rem;
+  margin: 0.7rem 0;
 }
 .compare-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.65rem;
   background: var(--panel);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 0.65rem 0.9rem;
-  font-size: 0.84rem;
-  line-height: 1.4;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
 }
 .compare-row.header-row {
   font-weight: 800;
@@ -299,17 +309,16 @@ h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 
   background: rgba(56, 189, 248, 0.08);
 }
 
-/* Hardware Specs List */
-.specs-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.specs-list { display: flex; flex-direction: column; gap: 0.45rem; }
 .specs-list div {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--panel);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 0.55rem 0.9rem;
-  font-size: 0.86rem;
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.82rem;
 }
 .total-pill {
   border-color: var(--success) !important;
@@ -317,19 +326,18 @@ h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 
   font-weight: 800;
 }
 
-/* Buttons */
-.btn-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.15rem; position: relative; z-index: 40; }
+.btn-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 1rem; position: relative; z-index: 40; }
 .center-btns { justify-content: center; }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.3rem;
-  border-radius: 12px;
+  gap: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   border: 1px solid transparent;
@@ -343,23 +351,6 @@ h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 
 .btn-glass { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.25); color: #fff; }
 
 @media (max-width: 820px) {
-  .card-3d.compact-card { padding: 1.4rem; max-height: 85vh; }
+  .card-3d { padding: 1.5rem; max-height: 85vh; width: 94vw; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
-}
-
-/* ADD TO THE BOTTOM OF style.css for relative image sizing */
-.card-3d img {
-  max-width: 100%;
-  max-height: 38vh; /* Keeps internal images sized relative to screen height */
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-/* ADD TO THE BOTTOM OF style.css for infinite repeating background layers */
-.fg-pano-layer {
-  width: 400vw; /* Extra wide span for smooth looping */
-  left: -150vw;
-  background-repeat: repeat-x;
-  background-size: auto 75vh; /* Scales layer height to 75% of screen height */
-  background-position: bottom left;
 }
