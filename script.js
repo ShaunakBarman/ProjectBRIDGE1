@@ -66,20 +66,26 @@ function goToSlide(targetId) {
 /* =========================================================
    DYNAMIC END-OF-IMAGE PANORAMIC SCROLL (NO 3312px LIMIT)
    ========================================================= */
+/* REPLACE updatePanoramicScroll IN script.js WITH THIS */
 function updatePanoramicScroll() {
   const viewportWidth = window.innerWidth;
 
   document.querySelectorAll(".pano-layer").forEach(layer => {
-    const img = layer.querySelector("img");
-    const layerWidth = (img && img.offsetWidth > viewportWidth) ? img.offsetWidth : layer.offsetWidth;
-    const maxScrollPx = Math.max(0, layerWidth - viewportWidth);
     const speed = parseFloat(layer.getAttribute("data-speed")) || 1;
 
-    // Scales smoothly up to the exact right edge of each image
-    const effectiveProgress = Math.min(1, panoramaProgress * (0.4 + speed * 0.6));
-    const translatePx = -(effectiveProgress * maxScrollPx);
-
-    layer.style.transform = `translate3d(${translatePx}px, 0, 0)`;
+    // If it's a repeating background layer (like trees-near / clouds-near), loop via background-position-X
+    if (layer.style.backgroundImage) {
+      const shiftPx = panoramaProgress * speed * 2400; // Multiplier controls pan speed
+      layer.style.backgroundPositionX = `${-shiftPx}px`;
+    } else {
+      // Standard panoramic image scrolling
+      const img = layer.querySelector("img");
+      const layerWidth = (img && img.offsetWidth > viewportWidth) ? img.offsetWidth : layer.offsetWidth;
+      const maxScrollPx = Math.max(0, layerWidth - viewportWidth);
+      const effectiveProgress = Math.min(1, panoramaProgress * (0.4 + speed * 0.6));
+      const translatePx = -(effectiveProgress * maxScrollPx);
+      layer.style.transform = `translate3d(${translatePx}px, 0, 0)`;
+    }
   });
 }
 
