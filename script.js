@@ -1,5 +1,5 @@
 /* =========================================================
-   PROJECT BRIDGE — 3D SLIDE & SLIDING TRUNK CONTROLLER
+   PROJECT BRIDGE — 3D SLIDE & DYNAMIC LAYERS CONTROLLER
    ========================================================= */
 
 const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "11", "12", "13", "14", "cp2", "15"];
@@ -8,6 +8,57 @@ let currentSlideId = "1";
 let isTransitioning = false;
 let tookSkepticPath = false;
 let panoramaProgress = 0;
+
+/* =========================================================
+   MOBILE VS. LAPTOP LAYER SETUP
+   ========================================================= */
+function setupDeviceLayers() {
+  const isMobile = window.innerWidth <= 768;
+  const fgStage = document.querySelector(".sliding-foreground-stage");
+  const nightGroup = document.querySelector(".night-group");
+  const dayGroup = document.querySelector(".day-group");
+
+  if (isMobile) {
+    // Hide the laptop wipe transition element on phones
+    if (fgStage) fgStage.style.display = "none";
+
+    // Add trees-nearphone & clouds-nearphone as moving panoramic layers behind slides
+    if (nightGroup && !nightGroup.querySelector(".mobile-bg-near")) {
+      const el = document.createElement("div");
+      el.className = "pano-layer mobile-bg-near";
+      el.setAttribute("data-speed", "1.0");
+      el.innerHTML = `<img src="assets/trees-nearphone.png" alt="" onerror="this.style.display='none'" />`;
+      nightGroup.appendChild(el);
+    }
+    if (dayGroup && !dayGroup.querySelector(".mobile-bg-near")) {
+      const el = document.createElement("div");
+      el.className = "pano-layer mobile-bg-near";
+      el.setAttribute("data-speed", "1.0");
+      el.innerHTML = `<img src="assets/clouds-nearphone.png" alt="" onerror="this.style.display='none'" />`;
+      dayGroup.appendChild(el);
+    }
+  } else {
+    // Show the wiping tree transition on laptops/desktops
+    if (fgStage) fgStage.style.display = "block";
+    document.querySelectorAll(".mobile-bg-near").forEach(el => el.remove());
+  }
+}
+
+window.addEventListener("DOMContentLoaded", setupDeviceLayers);
+window.addEventListener("resize", setupDeviceLayers);
+
+/* =========================================================
+   TRIGGER TREE WIPE ON EVERY SLIDE TRANSITION (LAPTOP ONLY)
+   ========================================================= */
+function triggerTreeWipe() {
+  if (window.innerWidth <= 768) return; // Disabled on mobile
+  const trunk = document.getElementById("slidingTrunk");
+  if (!trunk) return;
+
+  trunk.classList.remove("wipe-active");
+  void trunk.offsetWidth; // Force reflow so animation replays every click
+  trunk.classList.add("wipe-active");
+}
 
 /* =========================================================
    3D SLIDE TRANSITION (EXIT LEFT / ENTER FROM RIGHT)
@@ -21,6 +72,9 @@ function goToSlide(targetId) {
   if (!currentEl || !nextEl) return;
 
   isTransitioning = true;
+
+  // Trigger the full-height foreground tree/cloud wipe on laptop
+  triggerTreeWipe();
 
   const prevIdx = SLIDE_ORDER.indexOf(currentSlideId);
   const nextIdx = SLIDE_ORDER.indexOf(targetStr);
@@ -60,19 +114,11 @@ function goToSlide(targetId) {
 }
 
 /* =========================================================
-   SYNCHRONIZED PANORAMIC SCROLL & SLIDING TRUNK
+   SYNCHRONIZED PANORAMIC SCROLL FOR ALL LAYERS
    ========================================================= */
 function updatePanoramicScroll() {
   const viewportWidth = window.innerWidth;
 
-  // Slide foreground trunk/cloud element smoothly across screen
-  const trunk = document.getElementById("slidingTrunk");
-  if (trunk) {
-    const translateXVal = panoramaProgress * 150; // Shifts across screen
-    trunk.style.transform = `translateX(${translateXVal}vw)`;
-  }
-
-  // Scroll background panoramic layers
   document.querySelectorAll(".pano-layer").forEach(layer => {
     const speed = parseFloat(layer.getAttribute("data-speed")) || 1;
     const img = layer.querySelector("img");
@@ -128,7 +174,10 @@ function resetJourney() {
 }
 
 window.addEventListener("load", updatePanoramicScroll);
-window.addEventListener("resize", updatePanoramicScroll);
+window.addEventListener("resize", () => {
+  setupDeviceLayers();
+  updatePanoramicScroll();
+});
 document.querySelectorAll(".pano-layer img").forEach(img => {
   img.addEventListener("load", updatePanoramicScroll);
 });
