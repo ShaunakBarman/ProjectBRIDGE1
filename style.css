@@ -1,5 +1,5 @@
 /* =========================================================
-   PROJECT BRIDGE — RESPONSIVE LAYOUT & CONDITIONAL FOREGROUND
+   PROJECT BRIDGE — VIEWPORT-LOCKED STYLING & SLIDING TRUNK
    ========================================================= */
 
 :root {
@@ -76,10 +76,8 @@ html, body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  z-index: 1;
 }
-
-.bg-stage { z-index: 1; }
-.fg-stage { z-index: 30; }
 
 .panorama-group {
   position: absolute;
@@ -108,28 +106,39 @@ html, body {
   display: block;
 }
 
-/* Foreground Infinite Tiling Layer (Desktop) */
-.fg-pano-layer {
-  width: 500vw;
-  left: -200vw;
-  height: 100vh;
-  background-repeat: repeat-x;
-  background-size: auto 100vh;
-  background-position: bottom left;
+/* Sliding Foreground Trunk Stage */
+.sliding-foreground-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-/* Background Phone Near Tiling Layer (Mobile) */
-.bg-phone-layer {
-  width: 500vw;
-  left: -200vw;
+.sliding-trunk {
+  position: absolute;
+  bottom: 0;
+  left: -40vw;
+  width: 35vw;
+  max-width: 400px;
   height: 100vh;
-  background-repeat: repeat-x;
-  background-size: auto 100vh;
-  background-position: bottom left;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom center;
+  transition: transform 4.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+[data-theme="night"] .sliding-trunk {
+  background-image: url('assets/trees-near.png');
+}
+
+[data-theme="day"] .sliding-trunk {
+  background-image: url('assets/clouds-near.png');
 }
 
 /* =========================================================
-   3D CAMERA STAGE & RESPONSIVE CARDS
+   3D CAMERA STAGE & VIEWPORT-LOCKED CARDS
    ========================================================= */
 .camera-stage {
   position: fixed;
@@ -190,6 +199,7 @@ html, body {
   margin: 0.4rem auto;
 }
 
+/* Full-Bleed Slides (1, 2, 3, 15) — Viewport Locked */
 .card-3d.fullscreen-photo {
   position: absolute;
   inset: 0;
