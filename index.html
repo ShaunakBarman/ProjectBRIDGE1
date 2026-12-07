@@ -429,20 +429,16 @@
     </div>
   </main>
 
-  <!-- FOREGROUND PANORAMIC WIPE LAYERS (ON TOP OF SLIDES: z-index 30) -->
+ <!-- FOREGROUND PANORAMIC WIPE LAYERS (ON TOP OF SLIDES: z-index 30) -->
   <div class="panorama-stage fg-stage">
-    <!-- Night Forest Near Trees -->
+    <!-- Night Forest Near Trees (Infinite Seamless Repeat) -->
     <div class="panorama-group night-group">
-      <div class="pano-layer" data-speed="20">
-        <img src="assets/trees-near.png" alt="" onerror="this.style.display='none'" />
-      </div>
+      <div class="pano-layer fg-pano-layer" data-speed="1.2" style="background-image: url('assets/trees-near.png');"></div>
     </div>
 
-    <!-- Day Near Clouds -->
+    <!-- Day Near Clouds (Infinite Seamless Repeat) -->
     <div class="panorama-group day-group">
-      <div class="pano-layer" data-speed="20">
-        <img src="assets/clouds-near.png" alt="" onerror="this.style.display='none'" />
-      </div>
+      <div class="pano-layer fg-pano-layer" data-speed="1.2" style="background-image: url('assets/clouds-near.png');"></div>
     </div>
   </div>
 
