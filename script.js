@@ -1,5 +1,5 @@
 /* =========================================================
-   PROJECT BRIDGE — SMOOTH PROPORTIONAL PARALLAX & WIPE
+   PROJECT BRIDGE — MOBILE RESPONSIVE & CONDITIONAL LAYERS
    ========================================================= */
 
 const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "11", "12", "13", "14", "cp2", "15"];
@@ -8,6 +8,51 @@ let currentSlideId = "1";
 let isTransitioning = false;
 let tookSkepticPath = false;
 let panoramaProgress = 0;
+
+/* =========================================================
+   INITIALIZE DEVICE-BASED LAYER PLACEMENT
+   ========================================================= */
+function setupDeviceLayers() {
+  const isMobile = window.innerWidth <= 768;
+  const nightGroup = document.getElementById("nightFgGroup") || document.querySelector(".night-group");
+  const dayGroup = document.getElementById("dayFgGroup") || document.querySelector(".day-group");
+  const fgStage = document.getElementById("fgStage");
+
+  if (isMobile) {
+    // Mobile: trees-nearphone behind slides in bgStage
+    if (fgStage) fgStage.style.display = "none";
+    
+    const nightBgGroup = document.querySelector(".night-group");
+    const dayBgGroup = document.querySelector(".day-group");
+
+    if (nightBgGroup && !nightBgGroup.querySelector(".bg-phone-layer")) {
+      const phoneTree = document.createElement("div");
+      phoneTree.className = "pano-layer bg-phone-layer";
+      phoneTree.setAttribute("data-speed", "1.3");
+      phoneTree.style.backgroundImage = "url('assets/trees-nearphone.png')";
+      nightBgGroup.appendChild(phoneTree);
+    }
+    if (dayBgGroup && !dayBgGroup.querySelector(".bg-phone-layer")) {
+      const phoneCloud = document.createElement("div");
+      phoneCloud.className = "pano-layer bg-phone-layer";
+      phoneCloud.setAttribute("data-speed", "1.3");
+      phoneCloud.style.backgroundImage = "url('assets/clouds-nearphone.png')";
+      dayBgGroup.appendChild(phoneCloud);
+    }
+  } else {
+    // Desktop: trees-near in fgStage on top
+    if (fgStage) fgStage.style.display = "block";
+    const nightFg = document.getElementById("nightFgGroup");
+    const dayFg = document.getElementById("dayFgGroup");
+
+    if (nightFg && !nightFg.querySelector(".fg-pano-layer")) {
+      nightFg.innerHTML = `<div class="pano-layer fg-pano-layer" data-speed="1.3" style="background-image: url('assets/trees-near.png');"></div>`;
+    }
+    if (dayFg && !dayFg.querySelector(".fg-pano-layer")) {
+      dayFg.innerHTML = `<div class="pano-layer fg-pano-layer" data-speed="1.3" style="background-image: url('assets/clouds-near.png');"></div>`;
+    }
+  }
+}
 
 /* =========================================================
    3D SLIDE TRANSITION (EXIT LEFT / ENTER FROM RIGHT)
@@ -47,7 +92,6 @@ function goToSlide(targetId) {
 
   currentSlideId = targetStr;
 
-  // Smooth synchronized panorama progress calculation
   const stepFraction = (nextIdx - prevIdx) / (SLIDE_ORDER.length - 1);
   panoramaProgress = Math.max(0, Math.min(1, panoramaProgress + stepFraction));
   updatePanoramicScroll();
@@ -61,7 +105,7 @@ function goToSlide(targetId) {
 }
 
 /* =========================================================
-   SMOOTH PROPORTIONAL PANORAMIC SCROLL
+   SMOOTH PANORAMIC SCROLL
    ========================================================= */
 function updatePanoramicScroll() {
   const viewportWidth = window.innerWidth;
@@ -69,12 +113,10 @@ function updatePanoramicScroll() {
   document.querySelectorAll(".pano-layer").forEach(layer => {
     const speed = parseFloat(layer.getAttribute("data-speed")) || 1;
 
-    if (layer.classList.contains("fg-pano-layer")) {
-      // Infinite repeating foreground layer
+    if (layer.classList.contains("fg-pano-layer") || layer.classList.contains("bg-phone-layer")) {
       const shiftPx = panoramaProgress * speed * 1800;
       layer.style.backgroundPositionX = `${-shiftPx}px`;
     } else {
-      // Standard panoramic image layer
       const img = layer.querySelector("img");
       const layerWidth = (img && img.offsetWidth > viewportWidth) ? img.offsetWidth : layer.offsetWidth;
       const maxScrollPx = Math.max(0, layerWidth - viewportWidth);
@@ -128,8 +170,13 @@ function resetJourney() {
   goToSlide(1);
 }
 
+window.addEventListener("DOMContentLoaded", setupDeviceLayers);
 window.addEventListener("load", updatePanoramicScroll);
-window.addEventListener("resize", updatePanoramicScroll);
+window.addEventListener("resize", () => {
+  setupDeviceLayers();
+  updatePanoramicScroll();
+});
+
 document.querySelectorAll(".pano-layer img").forEach(img => {
   img.addEventListener("load", updatePanoramicScroll);
 });
