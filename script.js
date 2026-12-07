@@ -1,121 +1,111 @@
 /* =========================================================
-   PROJECT BRIDGE — 4.5s PROPORTIONAL PARALLAX CONTROLLER
+   PROJECT BRIDGE — ZERO-HUD PANORAMIC & BRANCHING ENGINE
    ========================================================= */
 
-let currentSlideIdx = 1;
-const totalSlideCount = 11;
-let isBusy = false;
+const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "11", "12", "13", "14", "cp2", "15"];
 
-const stageCounter = document.getElementById("stageCounter");
+let currentSlideId = "1";
+let isTransitioning = false;
+let tookSkepticPath = false;
+let panoramaOffset = 0;
 
-const sessionData = {
-  role: "Student",
-  verdict: null,
-  timestamp: null
-};
+/* =========================================================
+   3D CARD TRANSITION + 3312x1080 PANORAMIC GLIDE
+   ========================================================= */
+function goToSlide(targetId) {
+  const targetStr = String(targetId);
+  if (isTransitioning || targetStr === currentSlideId) return;
 
-function triggerSlideTransition(direction) {
-  if (isBusy) return;
-  const targetIdx = currentSlideIdx + direction;
-  if (targetIdx < 1 || targetIdx > totalSlideCount || targetIdx === currentSlideIdx) return;
+  const currentEl = document.querySelector(`.card-3d[data-slide="${currentSlideId}"]`);
+  const nextEl = document.querySelector(`.card-3d[data-slide="${targetStr}"]`);
+  if (!currentEl || !nextEl) return;
 
-  isBusy = true;
+  isTransitioning = true;
 
-  const currentCard = document.querySelector(`.card-3d[data-index="${currentSlideIdx}"]`);
-  const nextCard = document.querySelector(`.card-3d[data-index="${targetIdx}"]`);
+  const prevIdx = SLIDE_ORDER.indexOf(currentSlideId);
+  const nextIdx = SLIDE_ORDER.indexOf(targetStr);
+  const stepDelta = nextIdx - prevIdx;
 
-  if (!nextCard) {
-    isBusy = false;
-    return;
-  }
-
-  // Randomized Left/Right exit for card
+  // Randomized Left/Right 3D exit for outgoing card
   const randomDir = Math.random() < 0.5 ? -1 : 1;
-  const exitX = randomDir * 180; 
-  const exitRotY = randomDir * 60;
-  const exitRotZ = randomDir * 30;
+  const exitX = randomDir * 165;
+  const exitRotY = randomDir * 55;
+  const exitRotZ = randomDir * 25;
 
-  currentCard.classList.remove("active");
-  currentCard.style.transform = `translateX(${exitX}vw) translateZ(-1400px) rotateY(${exitRotY}deg) rotateZ(${exitRotZ}deg) scale(0.3)`;
-  currentCard.style.opacity = "0";
-  currentCard.style.filter = "blur(20px)";
+  currentEl.classList.remove("active");
+  currentEl.style.transform = `translateX(${exitX}vw) translateZ(-1300px) rotateY(${exitRotY}deg) rotateZ(${exitRotZ}deg) scale(0.32)`;
+  currentEl.style.opacity = "0";
+  currentEl.style.filter = "blur(18px)";
 
-  nextCard.style.transform = "translateZ(0px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateX(0px)";
-  nextCard.style.opacity = "1";
-  nextCard.style.filter = "blur(0px)";
-  nextCard.classList.add("active");
+  // Incoming card glides smoothly from foreground depth
+  nextEl.style.transform = "translateZ(0px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateX(0px)";
+  nextEl.style.opacity = "1";
+  nextEl.style.filter = "blur(0px)";
+  nextEl.classList.add("active");
 
-  currentSlideIdx = targetIdx;
-  stageCounter.textContent = `${String(currentSlideIdx).padStart(2, '0')} / ${totalSlideCount}`;
-  
-  // Proportional Forest Parallax Gliding (Near 60%, Mid 40%, Far 10%)
-  updateProportionalParallax(currentSlideIdx);
+  currentSlideId = targetStr;
+  updatePanoramicParallax(stepDelta);
 
   setTimeout(() => {
-    currentCard.style.transform = "";
-    currentCard.style.opacity = "";
-    currentCard.style.filter = "";
-    isBusy = false;
-  }, 4500); // Perfectly synced with 4.5s CSS transition
+    currentEl.style.transform = "";
+    currentEl.style.opacity = "";
+    currentEl.style.filter = "";
+    isTransitioning = false;
+  }, 4500);
 }
 
-function updateProportionalParallax(idx) {
-  const progress = (idx - 1) / (totalSlideCount - 1);
-  const layers = document.querySelectorAll(".forest-layer");
+function updatePanoramicParallax(stepDelta) {
+  panoramaOffset = Math.max(0, Math.min(1, panoramaOffset + stepDelta * 0.08));
 
-  layers.forEach(layer => {
-    const depthRatio = parseFloat(layer.getAttribute("data-parallax"));
-    // Proportional horizontal glide + Z depth shift
-    const xGlide = progress * depthRatio * -120; // percentage shift
-    const zShift = progress * depthRatio * -900;
-    
-    layer.style.transform = `translateX(calc(-50% + ${xGlide}%)) translateZ(${zShift}px) scale(${1 + progress * 0.25})`;
+  document.querySelectorAll(".pano-layer").forEach(layer => {
+    const speed = parseFloat(layer.getAttribute("data-speed"));
+    const shiftPercent = -(panoramaOffset * speed * 100);
+    layer.style.transform = `translate3d(${shiftPercent}%, 0, 0)`;
   });
 }
 
-/* Theme Toggle */
+/* =========================================================
+   CHECKPOINT 1 ROUTING (NO LOGGING)
+   ========================================================= */
+function handleCheckpoint1(trusted) {
+  if (trusted) {
+    tookSkepticPath = false;
+    goToSlide(12); // Skip proof slides 8-11 and jump to Hardware Kit
+  } else {
+    tookSkepticPath = true;
+    goToSlide(8);  // Route through 4 proof slides (8, 9, 10, 11)
+  }
+}
+
+function goBackFromHardware() {
+  if (tookSkepticPath) {
+    goToSlide(11);
+  } else {
+    goToSlide("cp1");
+  }
+}
+
+/* =========================================================
+   ATMOSPHERE TOGGLE & RESTART
+   ========================================================= */
 document.getElementById("themeToggle").addEventListener("click", () => {
   const html = document.documentElement;
   const isNight = html.getAttribute("data-theme") === "night";
   if (isNight) {
     html.setAttribute("data-theme", "day");
     document.getElementById("themeIcon").textContent = "☀️";
-    document.getElementById("themeLabel").textContent = "Day Sky";
   } else {
     html.setAttribute("data-theme", "night");
     document.getElementById("themeIcon").textContent = "🌙";
-    document.getElementById("themeLabel").textContent = "Night Forest";
   }
 });
-
-/* Role Selector & Verdict */
-document.querySelectorAll("#roleGroup .pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#roleGroup .pill").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    sessionData.role = btn.getAttribute("data-role");
-  });
-});
-
-function recordVerdict(isTrusted) {
-  sessionData.verdict = isTrusted ? "Trusted" : "Reservations";
-  sessionData.timestamp = new Date().toISOString();
-
-  const receipt = document.getElementById("verdictReceipt");
-  if (receipt) {
-    receipt.textContent = `Logged: ${sessionData.verdict} as ${sessionData.role} — Thank you!`;
-  }
-
-  const logs = JSON.parse(localStorage.getItem("bridge_gic_logs") || "[]");
-  logs.push({ ...sessionData });
-  localStorage.setItem("bridge_gic_logs", JSON.stringify(logs));
-
-  triggerSlideTransition(1);
-}
 
 function resetJourney() {
-  location.reload();
+  tookSkepticPath = false;
+  panoramaOffset = 0;
+  updatePanoramicParallax(0);
+  goToSlide(1);
 }
 
-// Lock scroll for cinematic control
+// Lock wheel scrolling to preserve 3D stage
 window.addEventListener("wheel", e => e.preventDefault(), { passive: false });
