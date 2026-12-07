@@ -134,11 +134,12 @@ html, body {
   transform-style: preserve-3d;
 }
 
+/* REPLACE .card-3d in style.css */
 .card-3d {
   position: absolute;
   width: 100%;
   max-width: 880px;
-  max-height: 82vh;
+  max-height: 75vh; /* Capped at 75% of screen height so buttons stay visible */
   overflow-y: auto;
   background: var(--glass-bg);
   backdrop-filter: blur(26px);
@@ -148,8 +149,6 @@ html, body {
   padding: 2rem 2.2rem;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-
-  /* Default incoming position: waiting off-screen to the RIGHT */
   opacity: 0;
   pointer-events: none;
   transform: translateX(135vw) translateZ(-600px) rotateY(-35deg) scale(0.75);
@@ -157,7 +156,6 @@ html, body {
   will-change: transform, opacity, filter;
   filter: blur(12px);
 }
-
 .card-3d.active {
   opacity: 1;
   pointer-events: auto;
@@ -347,4 +345,21 @@ h3 { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 
 @media (max-width: 820px) {
   .card-3d.compact-card { padding: 1.4rem; max-height: 85vh; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ADD TO THE BOTTOM OF style.css for relative image sizing */
+.card-3d img {
+  max-width: 100%;
+  max-height: 38vh; /* Keeps internal images sized relative to screen height */
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* ADD TO THE BOTTOM OF style.css for infinite repeating background layers */
+.fg-pano-layer {
+  width: 400vw; /* Extra wide span for smooth looping */
+  left: -150vw;
+  background-repeat: repeat-x;
+  background-size: auto 75vh; /* Scales layer height to 75% of screen height */
+  background-position: bottom left;
 }
