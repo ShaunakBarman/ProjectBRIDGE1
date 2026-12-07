@@ -17,8 +17,7 @@
   </button>
 
   <!-- BACKGROUND PANORAMIC PARALLAX LAYERS (z-index 1) -->
-  <div class="panorama-stage bg-stage" id="bgStage">
-    <!-- Night Forest Far, Mid & Conditional Near Phone -->
+  <div class="panorama-stage bg-stage">
     <div class="panorama-group night-group">
       <div class="pano-layer" data-speed="0.25">
         <img src="assets/trees-far.png" alt="" onerror="this.style.display='none'" />
@@ -26,10 +25,7 @@
       <div class="pano-layer" data-speed="0.55">
         <img src="assets/trees-mid.png" alt="" onerror="this.style.display='none'" />
       </div>
-      <!-- Injected dynamically on mobile via script.js -->
     </div>
-
-    <!-- Day Clouds Far, Mid & Conditional Near Phone -->
     <div class="panorama-group day-group">
       <div class="pano-layer" data-speed="0.25">
         <img src="assets/clouds-far.png" alt="" onerror="this.style.display='none'" />
@@ -37,7 +33,6 @@
       <div class="pano-layer" data-speed="0.55">
         <img src="assets/clouds-mid.png" alt="" onerror="this.style.display='none'" />
       </div>
-      <!-- Injected dynamically on mobile via script.js -->
     </div>
   </div>
 
@@ -431,7 +426,7 @@
     </div>
   </main>
 
-{/* FOREGROUND SLIDING ELEMENT (ON TOP OF SLIDES: z-index 30) */}
+  <!-- FOREGROUND SLIDING TRUNK / CLOUD ELEMENT (ON TOP: z-index 30) -->
   <div class="sliding-foreground-stage">
     <div class="sliding-trunk" id="slidingTrunk"></div>
   </div>
