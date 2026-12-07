@@ -11,41 +11,35 @@
 </head>
 <body>
 
-  <!-- Minimal Floating Atmosphere Toggle (No HUD) -->
+  <!-- Minimal Floating Atmosphere Toggle -->
   <button class="minimal-theme-btn" id="themeToggle" aria-label="Switch Atmosphere">
     <span id="themeIcon">🌙</span>
   </button>
 
-  <!-- 3312x1080 Panoramic Parallax Environment -->
-  <div class="panorama-stage" id="panoramaStage">
-    <!-- Night Forest Layers -->
+  <!-- BACKGROUND PANORAMIC PARALLAX LAYERS (BEHIND SLIDES: z-index 1) -->
+  <div class="panorama-stage bg-stage">
+    <!-- Night Forest Far & Mid -->
     <div class="panorama-group night-group">
-      <div class="pano-layer" data-speed="0.12">
+      <div class="pano-layer" data-speed="0.25">
         <img src="assets/trees-far.png" alt="" onerror="this.style.display='none'" />
       </div>
-      <div class="pano-layer" data-speed="0.35">
+      <div class="pano-layer" data-speed="0.55">
         <img src="assets/trees-mid.png" alt="" onerror="this.style.display='none'" />
-      </div>
-      <div class="pano-layer" data-speed="0.60">
-        <img src="assets/trees-near.png" alt="" onerror="this.style.display='none'" />
       </div>
     </div>
 
-    <!-- Day Cloud Layers -->
+    <!-- Day Clouds Far & Mid -->
     <div class="panorama-group day-group">
-      <div class="pano-layer" data-speed="0.12">
+      <div class="pano-layer" data-speed="0.25">
         <img src="assets/clouds-far.png" alt="" onerror="this.style.display='none'" />
       </div>
-      <div class="pano-layer" data-speed="0.35">
+      <div class="pano-layer" data-speed="0.55">
         <img src="assets/clouds-mid.png" alt="" onerror="this.style.display='none'" />
-      </div>
-      <div class="pano-layer" data-speed="0.60">
-        <img src="assets/clouds-near.png" alt="" onerror="this.style.display='none'" />
       </div>
     </div>
   </div>
 
-  <!-- 3D Card Viewport -->
+  <!-- 3D CARD STAGE (MIDDLE LAYER: z-index 10) -->
   <main class="camera-stage">
     <div class="world-corridor">
 
@@ -185,7 +179,7 @@
         </div>
       </section>
 
-      <!-- CHECKPOINT 1: PURE ROUTING (NO LOGGING) -->
+      <!-- CHECKPOINT 1: PURE ROUTING -->
       <section class="card-3d compact-card" data-slide="cp1">
         <div class="card-inner center-align">
           <span class="badge accent-badge">Checkpoint 1</span>
@@ -415,7 +409,7 @@
           <span class="badge accent-badge">Final Checkpoint &amp; Official Feedback</span>
           <h2>Submit Your Verdict on Project BRIDGE</h2>
           <div class="iframe-wrapper">
-            <iframe width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Kez0n7Vf0GQrRSbhy6aoXZ56Mh7ghxDsXCFK5lbgPNUOTlQTTczRDdDNDAyMkk4S08wUUpCSUNYVi4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:56vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
+            <iframe width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Kez0n7Vf0GQrRSbhy6aoXZ56Mh7ghxDsXCFK5lbgPNUOTlQTTczRDdDNDAyMkk4S08wUUpCSUNYVi4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:54vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
           </div>
           <div class="btn-cluster center-btns">
             <button class="btn btn-glass" onclick="goToSlide(14)">← Back</button>
@@ -434,6 +428,23 @@
 
     </div>
   </main>
+
+  <!-- FOREGROUND PANORAMIC WIPE LAYERS (ON TOP OF SLIDES: z-index 30) -->
+  <div class="panorama-stage fg-stage">
+    <!-- Night Forest Near Trees -->
+    <div class="panorama-group night-group">
+      <div class="pano-layer" data-speed="1.0">
+        <img src="assets/trees-near.png" alt="" onerror="this.style.display='none'" />
+      </div>
+    </div>
+
+    <!-- Day Near Clouds -->
+    <div class="panorama-group day-group">
+      <div class="pano-layer" data-speed="1.0">
+        <img src="assets/clouds-near.png" alt="" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
