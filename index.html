@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project BRIDGE | Cinematic 3D Parallax Journey</title>
+  <title>Project BRIDGE | GEMS Global Innovation Challenge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,222 +11,424 @@
 </head>
 <body>
 
-  <!-- Top HUD -->
-  <header class="hud">
-    <div class="hud-left">
-      <span class="brand-pill">PROJECT BRIDGE</span>
-      <span class="stage-counter" id="stageCounter">01 / 11</span>
-    </div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Atmosphere">
-      <span id="themeIcon">🌙</span>
-      <span id="themeLabel">Night Forest</span>
-    </button>
-  </header>
+  <!-- Minimal Floating Atmosphere Toggle (No HUD) -->
+  <button class="minimal-theme-btn" id="themeToggle" aria-label="Switch Atmosphere">
+    <span id="themeIcon">🌙</span>
+  </button>
 
-  <!-- Multi-Depth Forest Parallax Atmosphere Layers -->
-  <div class="forest-atmosphere" id="forestAtmosphere">
-    <div class="forest-layer layer-far" data-parallax="0.15">
-      <img src="assets/trees-far.png" alt="" onerror="this.style.display='none'" />
+  <!-- 3312x1080 Panoramic Parallax Environment -->
+  <div class="panorama-stage" id="panoramaStage">
+    <!-- Night Forest Layers -->
+    <div class="panorama-group night-group">
+      <div class="pano-layer" data-speed="0.12">
+        <img src="assets/trees-far.png" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="pano-layer" data-speed="0.35">
+        <img src="assets/trees-mid.png" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="pano-layer" data-speed="0.60">
+        <img src="assets/trees-near.png" alt="" onerror="this.style.display='none'" />
+      </div>
     </div>
-    <div class="forest-layer layer-mid" data-parallax="0.45">
-      <img src="assets/trees-mid.png" alt="" onerror="this.style.display='none'" />
-    </div>
-    <div class="forest-layer layer-near" data-parallax="0.85">
-      <img src="assets/trees-near.png" alt="" onerror="this.style.display='none'" />
+
+    <!-- Day Cloud Layers -->
+    <div class="panorama-group day-group">
+      <div class="pano-layer" data-speed="0.12">
+        <img src="assets/clouds-far.png" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="pano-layer" data-speed="0.35">
+        <img src="assets/clouds-mid.png" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="pano-layer" data-speed="0.60">
+        <img src="assets/clouds-near.png" alt="" onerror="this.style.display='none'" />
+      </div>
     </div>
   </div>
 
-  <!-- 3D Camera Stage -->
+  <!-- 3D Card Viewport -->
   <main class="camera-stage">
-    <div class="world-corridor" id="worldCorridor">
+    <div class="world-corridor">
 
-      <!-- SLIDE 1: FULL BLANK PHOTO -->
-      <section class="card-3d fullscreen-photo active" data-index="1">
-        <div class="photo-container">
-          <img src="assets/slide1.png" alt="Slide 1" onerror="this.style.display='none'" />
-        </div>
-        <div class="absolute-controls">
-          <button class="btn btn-primary btn-lg" onclick="triggerSlideTransition(1)">Next Slide ➔</button>
+      <!-- SLIDE 1: FULL-PAGE COVER IMAGE -->
+      <section class="card-3d fullscreen-photo active" data-slide="1">
+        <img class="full-bg-img" src="assets/slide1.png" alt="Project BRIDGE Cover" onerror="this.style.display='none'" />
+        <div class="floating-nav bottom-right">
+          <button class="btn btn-primary" onclick="goToSlide(2)">Next Slide ➔</button>
         </div>
       </section>
 
-      <!-- SLIDE 2: FULL BLANK PHOTO -->
-      <section class="card-3d fullscreen-photo" data-index="2">
-        <div class="photo-container">
-          <img src="assets/slide2.png" alt="Slide 2" onerror="this.style.display='none'" />
-        </div>
-        <div class="absolute-controls dual-btns">
-          <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-          <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Next Slide ➔</button>
+      <!-- SLIDE 2: FULL-PAGE CASE STUDY 1 (NORTHERN GHANA) -->
+      <section class="card-3d fullscreen-photo" data-slide="2">
+        <img class="full-bg-img" src="assets/slide2.png" alt="Northern Ghana Case Study" onerror="this.style.display='none'" />
+        <div class="floating-nav bottom-right">
+          <button class="btn btn-glass" onclick="goToSlide(1)">← Back</button>
+          <button class="btn btn-primary" onclick="goToSlide(3)">Next Slide ➔</button>
         </div>
       </section>
 
-      <!-- SLIDE 3: FULL BLANK PHOTO -->
-      <section class="card-3d fullscreen-photo" data-index="3">
-        <div class="photo-container">
-          <img src="assets/slide3.png" alt="Slide 3" onerror="this.style.display='none'" />
-        </div>
-        <div class="absolute-controls dual-btns">
-          <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-          <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Next Slide ➔</button>
+      <!-- SLIDE 3: FULL-PAGE CASE STUDY 2 (ZIMBABWE) -->
+      <section class="card-3d fullscreen-photo" data-slide="3">
+        <img class="full-bg-img" src="assets/slide3.png" alt="Zimbabwe Case Study" onerror="this.style.display='none'" />
+        <div class="floating-nav bottom-right">
+          <button class="btn btn-glass" onclick="goToSlide(2)">← Back</button>
+          <button class="btn btn-primary" onclick="goToSlide(4)">Next Slide ➔</button>
         </div>
       </section>
 
       <!-- SLIDE 4: THE PROBLEM -->
-      <section class="card-3d" data-index="4">
+      <section class="card-3d compact-card" data-slide="4">
         <div class="card-inner">
           <span class="badge danger-badge">The Core Problem</span>
-          <h2>The Farm Is Where the Risk Occurs. The Data Isn’t There.[cite: 4]</h2>
-          <p class="body-txt lead">Smallholder farmers make high-stakes decisions without localized field data[cite: 4]:</p>
-          <ul class="bullet-list">
-            <li>When to plant &amp; when to irrigate[cite: 4]</li>
-            <li>When to apply inputs &amp; when to spray[cite: 4]</li>
-            <li>When to protect crops from sudden localized weather extremes[cite: 4]</li>
-          </ul>
-          <div class="btn-cluster">
-            <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-            <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Next Slide →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 5: INFRASTRUCTURE -->
-      <section class="card-3d" data-index="5">
-        <div class="card-inner">
-          <span class="badge danger-badge">Why Traditional Systems Fail</span>
-          <h2>Cost Barriers &amp; Satellite Blind Spots[cite: 6, 8]</h2>
+          <h2>The Farm Is Where the Risk Occurs. The Data Needs to Be There Too.</h2>
+          <p class="body-txt">Smallholder farmers make high-stakes decisions—<strong>when to plant, apply inputs, spray, irrigate, and protect crops</strong>—under increasingly erratic weather.</p>
           <div class="grid-2">
             <div class="panel-box">
-              <h3>Prohibitive Cost</h3>
-              <p>Covering Africa with WMO-grade stations costs ~$284.7M, making traditional rollout impossible at scale[cite: 6].</p>
+              <h3>Why Current Data Fails Farmers</h3>
+              <ul class="bullet-list">
+                <li>Geographically broad regional forecasts</li>
+                <li>Difficult to interpret without technical training</li>
+                <li>Inaccessible without smartphones or internet</li>
+                <li>Disconnected from real field soil conditions</li>
+              </ul>
             </div>
             <div class="panel-box">
-              <h3>Satellite Blindness</h3>
-              <p>Satellites see cloud tops, not soil moisture beneath crop canopies or local frost pockets[cite: 8].</p>
+              <h3>The Financing Blind Spot</h3>
+              <p>Agricultural lenders financing these farms have even less visibility into field-level risk, exposing both farmers and banks to sudden harvest collapse.</p>
             </div>
           </div>
           <div class="btn-cluster">
-            <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-            <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Discover Solution →</button>
+            <button class="btn btn-glass" onclick="goToSlide(3)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(5)">Next Slide →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: OUR SOLUTION -->
-      <section class="card-3d" data-index="6">
+      <!-- SLIDE 5: BEHIND EVERY CROP LOSS IS A FARMER AND A FAMILY -->
+      <section class="card-3d compact-card" data-slide="5">
         <div class="card-inner">
-          <span class="badge success-badge">Our Innovation</span>
-          <h2>A $30 Soil Sensor Beats a $400M Satellite[cite: 8, 10]</h2>
-          <p class="body-txt">Project BRIDGE is a compact, solar-powered micro-weather station placed directly in the farm soil[cite: 8, 10].</p>
-          <ul class="bullet-list">
-            <li>Measures exact root-zone soil moisture and temperature in real-time[cite: 8]</li>
-            <li>Provides 1-minute live rain &amp; wind alerts[cite: 8]</li>
-            <li>Multi-language visual display requiring zero smartphone literacy[cite: 10]</li>
-          </ul>
-          <div class="btn-cluster">
-            <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-            <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Hardware Breakdown →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 7: HARDWARE & PRICING -->
-      <section class="card-3d" data-index="7">
-        <div class="card-inner">
-          <span class="badge success-badge">Unit Economics</span>
-          <h2>~$33 Mass-Produced Component Breakdown[cite: 9, 12]</h2>
-          <div class="specs-table">
-            <div><span>Micro:bit Kit (Wi-Fi/BT)</span><strong>$19–$24</strong>[cite: 9]</div>
-            <div><span>Solar Power Panel</span><strong>$14.00</strong>[cite: 9]</div>
-            <div><span>Anemometer &amp; Sensors</span><strong>$9.80</strong>[cite: 9]</div>
-            <div class="total-row"><span>Total Component Cost</span><strong>~ $33</strong>[cite: 9, 12]</div>
+          <span class="badge warn-badge">The Human Impact</span>
+          <h2>Behind Every Crop Loss Is a Farmer and a Family</h2>
+          <div class="grid-2">
+            <ul class="bullet-list">
+              <li><strong>Lost Income:</strong> Floods and droughts leave nothing to sell at harvest.</li>
+              <li><strong>Unforgiving Debt:</strong> Agricultural loans and family expenses remain due even when crops fail.</li>
+              <li><strong>Severe Financial Stress:</strong> Repeated harvest losses trigger overwhelming mental-health pressure.</li>
+            </ul>
+            <div class="panel-box highlight-panel">
+              <h3>Why This Matters to BRIDGE</h3>
+              <p>BRIDGE cannot solve every challenge farmers face, but timely local measurements and warnings reduce avoidable weather crop losses—<strong>because protecting a harvest helps protect a farmer's livelihood.</strong></p>
+            </div>
           </div>
           <div class="btn-cluster">
-            <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-            <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Adoption &amp; Trust →</button>
+            <button class="btn btn-glass" onclick="goToSlide(4)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(6)">Next Slide →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 8: ADOPTION & TRUST -->
-      <section class="card-3d" data-index="8">
+      <!-- SLIDE 6: FARMER SUICIDE - THE HUMAN COST -->
+      <section class="card-3d compact-card" data-slide="6">
         <div class="card-inner">
-          <span class="badge warn-badge">Overcoming Real Barriers</span>
-          <h2>Tackling Farmer Hesitancy &amp; Upfront Cost[cite: 10, 13]</h2>
+          <span class="badge danger-badge">Global Evidence • CDC &amp; National Data</span>
+          <h2>Farmer Suicide: The Human Cost</h2>
+          <div class="grid-3">
+            <div class="stat-box">
+              <strong class="stat-num">10,677</strong>
+              <span class="stat-title">India (2020)</span>
+              <p>Recorded agricultural-sector suicides—accounting for 7% of all suicides nationwide.</p>
+            </div>
+            <div class="stat-box">
+              <strong class="stat-num">55 → 62</strong>
+              <span class="stat-title">England &amp; Wales</span>
+              <p>Registered farmer suicides rising between 2022 and 2023.</p>
+            </div>
+            <div class="stat-box">
+              <strong class="stat-num">47.9–49.9</strong>
+              <span class="stat-title">United States (CDC 2021)</span>
+              <p>Suicides per 100,000 working men in agriculture, forestry &amp; fishing—among the highest of any occupation.</p>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide(5)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(7)">Next Slide →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: A WEATHER STATION'S REACH -->
+      <section class="card-3d compact-card" data-slide="7">
+        <div class="card-inner">
+          <span class="badge accent-badge">Spatial Accuracy Gap</span>
+          <h2>A Weather Station's Reach</h2>
+          <p class="body-txt">Forecast reliability drops sharply just kilometers away from a physical ground sensor:</p>
+          <div class="grid-3">
+            <div class="panel-box zone-green">
+              <h3>0 – 5 km</h3>
+              <strong>Direct Measurement</strong>
+              <p>True ground-level reading of rainfall, soil temperature, and localized wind gusts.</p>
+            </div>
+            <div class="panel-box zone-yellow">
+              <h3>5 – 15 km</h3>
+              <strong>Educated Guess</strong>
+              <p>Microclimates diverge; valleys and hills experience completely different rain and frost.</p>
+            </div>
+            <div class="panel-box zone-red">
+              <h3>Beyond 15 km</h3>
+              <strong>Satellite View Only</strong>
+              <p>Relies on coarse cloud-top estimates with zero visibility beneath the crop canopy.</p>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide(6)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide('cp1')">Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHECKPOINT 1: PURE ROUTING (NO LOGGING) -->
+      <section class="card-3d compact-card" data-slide="cp1">
+        <div class="card-inner center-align">
+          <span class="badge accent-badge">Checkpoint 1</span>
+          <h2>Do You Trust That Local Field Sensors Can Solve This?</h2>
+          <p class="body-txt">If you are skeptical about why a $30 ground sensor outperforms $400M satellites, choose <strong>No</strong> to see the proof.</p>
+          <div class="btn-cluster center-btns">
+            <button class="btn btn-success" onclick="handleCheckpoint1(true)">✓ Yes, I trust it</button>
+            <button class="btn btn-danger" onclick="handleCheckpoint1(false)">✕ No, show me why it works</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8 (PROOF 1 OF 4): WHY GROUND SYSTEMS BEAT SATELLITES -->
+      <section class="card-3d compact-card" data-slide="8">
+        <div class="card-inner">
+          <span class="badge warn-badge">Proof 1 of 4 • Ground Truth vs. Orbit</span>
+          <h2>Why Ground Systems Beat Satellites &amp; Simulations</h2>
+          <div class="compare-table">
+            <div class="compare-row header-row">
+              <span>Satellites &amp; Simulations</span>
+              <span>Ground Weather Stations</span>
+            </div>
+            <div class="compare-row">
+              <span><strong>$400M+ Cost:</strong> One satellite costs hundreds of millions.</span>
+              <span><strong>99.99% Cheaper:</strong> 100,000+ ground stations for the price of 1 satellite.</span>
+            </div>
+            <div class="compare-row">
+              <span><strong>36,000 km Blind Spot:</strong> Sees cloud tops; guesses ground rain.</span>
+              <span><strong>100% Ground Truth:</strong> Physically measures exact rain, wind &amp; soil.</span>
+            </div>
+            <div class="compare-row">
+              <span><strong>144 km² Grid Blur &amp; 1–4 Hr Lag:</strong> Coarse boxes miss local storms.</span>
+              <span><strong>1-Minute Updates:</strong> Hyper-local alerts with zero processing delay.</span>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide('cp1')">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(9)">Proof 2 of 4 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9 (PROOF 2 OF 4): HOW MUCH GROUND SYSTEMS WOULD COST -->
+      <section class="card-3d compact-card" data-slide="9">
+        <div class="card-inner">
+          <span class="badge warn-badge">Proof 2 of 4 • Infrastructure Economics</span>
+          <h2>Why Legacy Weather Networks Cannot Scale</h2>
+          <p class="body-txt">Covering agricultural regions with traditional stations on a 40 km grid costs billions:</p>
+          <div class="compare-table">
+            <div class="compare-row header-row">
+              <span>Region (40 km Grid)</span>
+              <span>Agri Station (~$2K)</span>
+              <span>WMO Station (~$15K)</span>
+              <span>Radar (~$300K)</span>
+            </div>
+            <div class="compare-row">
+              <span><strong>India</strong> (2,055 sites)</span>
+              <span>~$4.1M</span>
+              <span>~$30.8M</span>
+              <span>~$616.5M</span>
+            </div>
+            <div class="compare-row">
+              <span><strong>Africa</strong> (18,981 sites)</span>
+              <span>~$38.0M</span>
+              <span>~$284.7M</span>
+              <span>~$5.69B</span>
+            </div>
+            <div class="compare-row">
+              <span><strong>World</strong> (93,088 sites)</span>
+              <span>~$186.2M</span>
+              <span>~$1.40B</span>
+              <span>~$27.93B</span>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide(8)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(10)">Proof 3 of 4 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10 (PROOF 3 OF 4): $30 SENSOR VS $400M SATELLITE -->
+      <section class="card-3d compact-card" data-slide="10">
+        <div class="card-inner">
+          <span class="badge success-badge">Proof 3 of 4 • Field-Level Answers</span>
+          <h2>You Don’t Need a $400M Satellite. You Need a $30 Sensor in the Soil.</h2>
+          <div class="grid-2">
+            <div class="panel-box">
+              <h3>"Is my soil ready to plant tomorrow?"</h3>
+              <p>Satellites only see cloud tops. BRIDGE measures live root-zone soil moisture and temp so seeds don't rot.</p>
+            </div>
+            <div class="panel-box">
+              <h3>"Can I apply fertilizer right now?"</h3>
+              <p>1-minute local rain and wind alerts prevent sudden downpours from washing away expensive fertilizer.</p>
+            </div>
+            <div class="panel-box">
+              <h3>"Will frost or heat hit tonight?"</h3>
+              <p>Tracks exact crop-level temperature &amp; humidity instead of broad district averages.</p>
+            </div>
+            <div class="panel-box">
+              <h3>"Did my village get rain or just clouds?"</h3>
+              <p>Direct rain sensing confirms real ground rainfall—not satellite cloud guesswork.</p>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide(9)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(11)">Proof 4 of 4 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11 (PROOF 4 OF 4): WHY THIS WORKS IN THE REAL WORLD -->
+      <section class="card-3d compact-card" data-slide="11">
+        <div class="card-inner">
+          <span class="badge success-badge">Proof 4 of 4 • Engineering &amp; Adoption Reality</span>
+          <h2>Four Reasons BRIDGE Succeeds Where Agri-Tech Fails</h2>
+          <div class="grid-2">
+            <div class="panel-box">
+              <h3>1. Root-Zone Physics Beats Surface Models</h3>
+              <p>Soil moisture varies dramatically within 500 meters due to clay/sand ratios and slope. Direct probe contact eliminates hydrological guesswork.</p>
+            </div>
+            <div class="panel-box">
+              <h3>2. Zero Smartphone or Literacy Barrier</h3>
+              <p>Most rural agri-apps fail because farmers lack data plans or complex literacy. Simple local visual/audio cues deliver instant clarity on the farm.</p>
+            </div>
+            <div class="panel-box">
+              <h3>3. Off-Grid Solar Autonomy</h3>
+              <p>Low-power microcontroller architecture paired with a $14 solar panel runs continuously without rural grid electricity or recurring subscriptions.</p>
+            </div>
+            <div class="panel-box">
+              <h3>4. Incentives Aligned With Lenders</h3>
+              <p>Banks already absorb weather defaults. Bundling a $33 unit inside an existing loan pays for itself by protecting crop repayment capacity.</p>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide(10)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(12)">See the $33 Hardware →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: HARDWARE KIT BREAKDOWN -->
+      <section class="card-3d compact-card" data-slide="12">
+        <div class="card-inner">
+          <span class="badge success-badge">Modular Hardware • ~$33 Total</span>
+          <h2>Inside the Project BRIDGE Field Unit</h2>
+          <div class="grid-2">
+            <div class="specs-list">
+              <div><span>Micro:bit Controller Kit</span><strong>$19 – $24</strong></div>
+              <div><span>Solar Power Panel</span><strong>$14.00</strong></div>
+              <div><span>Anemometer (Wind Speed)</span><strong>$3.00</strong></div>
+              <div><span>Lightning Sensor</span><strong>$3.00</strong></div>
+            </div>
+            <div class="specs-list">
+              <div><span>DS18B20 Soil Temp/Moisture Probe</span><strong>$3.00</strong></div>
+              <div><span>BMP280 Barometric Pressure Sensor</span><strong>$1.50</strong></div>
+              <div><span>DHT11 Air Humidity Sensor</span><strong>$0.80</strong></div>
+              <div class="total-pill"><span>Mass-Produced Unit Cost</span><strong>~$33</strong></div>
+            </div>
+          </div>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goBackFromHardware()">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(13)">Business Model →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: OUR BUSINESS MODEL -->
+      <section class="card-3d compact-card" data-slide="13">
+        <div class="card-inner">
+          <span class="badge accent-badge">Self-Sustaining Ecosystem</span>
+          <h2>Our Business Model: Bank, Farmer &amp; Team BRIDGE</h2>
           <div class="grid-3">
             <div class="panel-box">
-              <h3>1. Tech Hesitancy</h3>
-              <p>Visual, intuitive multi-language alerts right on the local device screen with zero apps needed[cite: 10].</p>
+              <h3>1. Partner Bank</h3>
+              <p>Bundles BRIDGE with agricultural loans. Gains a resilient borrower and <strong>reduces weather-driven loan default risk</strong>.</p>
             </div>
             <div class="panel-box">
-              <h3>2. Upfront Cost</h3>
-              <p>Units are bundled directly into regional agricultural loan programs[cite: 13].</p>
+              <h3>2. Smallholder Farmer</h3>
+              <p>Receives BRIDGE with existing loan—zero upfront hardware barrier. Gets timely warnings for <strong>higher, reliable harvests</strong>.</p>
             </div>
             <div class="panel-box">
-              <h3>3. Bank Trust</h3>
-              <p>Leveraging existing trusted bank relationships to validate and distribute hardware[cite: 13].</p>
+              <h3>3. Team BRIDGE</h3>
+              <p>Sells units to regional banks. Proven bank ROI drives bulk reorders and <strong>per-unit revenue expansion</strong>.</p>
             </div>
           </div>
           <div class="btn-cluster">
-            <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-            <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Business Model →</button>
+            <button class="btn btn-glass" onclick="goToSlide(12)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(14)">How BRIDGE Helps →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 9: BUSINESS MODEL -->
-      <section class="card-3d" data-index="9">
+      <!-- SLIDE 14: HOW BRIDGE HELPS OUR FARMERS -->
+      <section class="card-3d compact-card" data-slide="14">
         <div class="card-inner">
-          <span class="badge success-badge">Scalable Ecosystem</span>
-          <h2>The Bank, Farmer &amp; Team BRIDGE Loop[cite: 13]</h2>
-          <ul class="bullet-list">
-            <li><strong>Partner Banks:</strong> Bundle BRIDGE with loans, reducing weather-driven default risk[cite: 13].</li>
-            <li><strong>Farmers:</strong> Get reliable harvests and protected crop yields without upfront hardware barriers[cite: 13].</li>
-            <li><strong>Team BRIDGE:</strong> Earns per unit from bank scale-outs, fueling regional expansion[cite: 13].</li>
-          </ul>
-          <div class="btn-cluster">
-            <button class="btn btn-glass" onclick="triggerSlideTransition(-1)">← Back</button>
-            <button class="btn btn-primary" onclick="triggerSlideTransition(1)">Trust Checkpoint →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 10: TRUST CHECKPOINT -->
-      <section class="card-3d" data-index="10">
-        <div class="card-inner center-align">
-          <span class="badge accent-badge">Live Interactive Checkpoint</span>
-          <h2>Your Verdict for GIC 2026</h2>
-          <p class="body-txt lead">Based on the hardware, economics, and bank model—do you trust Project BRIDGE?</p>
-          
-          <div class="role-selector">
-            <span>Viewing as:</span>
-            <div class="pill-group" id="roleGroup">
-              <button class="pill active" data-role="Student">Student</button>
-              <button class="pill" data-role="Parent">Parent</button>
-              <button class="pill" data-role="Judge">Judge / Educator</button>
+          <span class="badge success-badge">Four Pillars of Impact</span>
+          <h2>How BRIDGE Helps Our Farmers</h2>
+          <div class="grid-2">
+            <div class="panel-box">
+              <h3>1. Know Before You Act</h3>
+              <p>Continuous monitoring turns raw weather data into simple, timely warnings before severe weather hits.</p>
+            </div>
+            <div class="panel-box">
+              <h3>2. Make Better Farming Decisions</h3>
+              <p>Translates numbers into clear actions: when to plant, irrigate, or delay fertilizer application.</p>
+            </div>
+            <div class="panel-box">
+              <h3>3. Improve Farm Returns</h3>
+              <p>Fewer wasted inputs and protected yields help farmers earn more from every loan and season.</p>
+            </div>
+            <div class="panel-box">
+              <h3>4. Reduce Avoidable Crop Losses</h3>
+              <p>Early alerts for storms, high winds, extreme heat, and dry soil give time to protect crops.</p>
             </div>
           </div>
-
-          <div class="btn-cluster center-btns">
-            <button class="btn btn-success btn-lg" onclick="recordVerdict(true)">✓ Yes, I trust it will work</button>
-            <button class="btn btn-danger btn-lg" onclick="recordVerdict(false)">✕ I have reservations</button>
+          <div class="btn-cluster">
+            <button class="btn btn-glass" onclick="goToSlide(13)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide('cp2')">Final Checkpoint &amp; Form →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 11: FINAL DESTINATION -->
-      <section class="card-3d" data-index="11">
+      <!-- FINAL CHECKPOINT: EMBEDDED MICROSOFT FORM -->
+      <section class="card-3d compact-card form-card" data-slide="cp2">
         <div class="card-inner center-align">
-          <span class="badge success-badge">Journey Complete</span>
-          <h2>Thank You for Crossing the BRIDGE</h2>
-          <div class="receipt-card" id="verdictReceipt">Response logged successfully for GIC 2026 judges.</div>
-          <p class="body-txt">Help Rigved Sharma &amp; Shaunak Barman represent New Millennium School by submitting official feedback[cite: 1]:</p>
-          <div class="btn-cluster center-btns">
-            <a href="https://forms.cloud.microsoft/r/TNJf25W2vm" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              Open Microsoft Form ↗[cite: 14]
-            </a>
-            <button class="btn btn-glass" onclick="resetJourney()">↺ Restart Journey</button>
+          <span class="badge accent-badge">Final Checkpoint &amp; Official Feedback</span>
+          <h2>Submit Your Verdict on Project BRIDGE</h2>
+          <div class="iframe-wrapper">
+            <iframe width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Kez0n7Vf0GQrRSbhy6aoXZ56Mh7ghxDsXCFK5lbgPNUOTlQTTczRDdDNDAyMkk4S08wUUpCSUNYVi4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:56vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
           </div>
+          <div class="btn-cluster center-btns">
+            <button class="btn btn-glass" onclick="goToSlide(14)">← Back</button>
+            <button class="btn btn-primary" onclick="goToSlide(15)">Finish Presentation ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: FULL-PAGE THANKS IMAGE -->
+      <section class="card-3d fullscreen-photo" data-slide="15">
+        <img class="full-bg-img" src="assets/slide14.png" alt="Thanks - Rigved Sharma, Shaunak Barman, Jiya Rao" onerror="this.style.display='none'" />
+        <div class="floating-nav bottom-right">
+          <button class="btn btn-glass" onclick="resetJourney()">↺ Restart Journey</button>
         </div>
       </section>
 
