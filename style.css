@@ -106,7 +106,6 @@ html, body {
   display: block;
 }
 
-/* Sliding Foreground Trunk Stage */
 .sliding-foreground-stage {
   position: fixed;
   inset: 0;
@@ -117,16 +116,29 @@ html, body {
 
 .sliding-trunk {
   position: absolute;
+  top: 0;
   bottom: 0;
-  left: -40vw;
-  width: 35vw;
-  max-width: 400px;
+  left: 100vw; /* Starts off-screen to the RIGHT */
   height: 100vh;
+  width: 56.3vh; /* Exact 608:1080 aspect ratio so it stretches 100% top-to-bottom */
   background-repeat: no-repeat;
-  background-size: contain;
-  background-position: bottom center;
-  transition: transform 4.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background-size: 100% 100%; /* Forces full 100vh height without shrinking */
+  background-position: center;
   will-change: transform;
+}
+
+/* Sweeps Right -> Left across the entire screen on click */
+.sliding-trunk.wipe-active {
+  animation: treeWipeSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes treeWipeSweep {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100vw - 100%));
+  }
 }
 
 [data-theme="night"] .sliding-trunk {
@@ -136,7 +148,6 @@ html, body {
 [data-theme="day"] .sliding-trunk {
   background-image: url('assets/clouds-near.png');
 }
-
 /* =========================================================
    3D CAMERA STAGE & VIEWPORT-LOCKED CARDS
    ========================================================= */
