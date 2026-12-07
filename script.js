@@ -1,5 +1,5 @@
 /* =========================================================
-   PROJECT BRIDGE — ZERO-HUD PANORAMIC & BRANCHING ENGINE
+   PROJECT BRIDGE — FOREGROUND TREE WIPE & FULL-PAN ENGINE
    ========================================================= */
 
 const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "11", "12", "13", "14", "cp2", "15"];
@@ -7,10 +7,10 @@ const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "
 let currentSlideId = "1";
 let isTransitioning = false;
 let tookSkepticPath = false;
-let panoramaOffset = 0;
+let panoramaProgress = 0; // Normalized 0.0 (start of image) to 1.0 (exact right edge of image)
 
 /* =========================================================
-   3D CARD TRANSITION + 3312x1080 PANORAMIC GLIDE
+   3D SLIDE TRANSITION (EXIT LEFT / ENTER FROM RIGHT)
    ========================================================= */
 function goToSlide(targetId) {
   const targetStr = String(targetId);
@@ -24,56 +24,75 @@ function goToSlide(targetId) {
 
   const prevIdx = SLIDE_ORDER.indexOf(currentSlideId);
   const nextIdx = SLIDE_ORDER.indexOf(targetStr);
-  const stepDelta = nextIdx - prevIdx;
+  const isMovingForward = nextIdx > prevIdx;
 
-  // Randomized Left/Right 3D exit for outgoing card
-  const randomDir = Math.random() < 0.5 ? -1 : 1;
-  const exitX = randomDir * 165;
-  const exitRotY = randomDir * 55;
-  const exitRotZ = randomDir * 25;
-
+  // Outgoing card ALWAYS exits to the LEFT into 3D depth
   currentEl.classList.remove("active");
-  currentEl.style.transform = `translateX(${exitX}vw) translateZ(-1300px) rotateY(${exitRotY}deg) rotateZ(${exitRotZ}deg) scale(0.32)`;
+  currentEl.style.transform = "translateX(-140vw) translateZ(-900px) rotateY(45deg) rotateZ(-12deg) scale(0.45)";
   currentEl.style.opacity = "0";
-  currentEl.style.filter = "blur(18px)";
+  currentEl.style.filter = "blur(14px)";
 
-  // Incoming card glides smoothly from foreground depth
-  nextEl.style.transform = "translateZ(0px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateX(0px)";
+  // Position incoming card off-screen to the RIGHT before animating in
+  nextEl.style.transition = "none";
+  nextEl.style.transform = "translateX(135vw) translateZ(-600px) rotateY(-35deg) scale(0.75)";
+  nextEl.style.opacity = "0";
+  nextEl.style.filter = "blur(12px)";
+
+  // Force reflow so browser registers the right-side starting point
+  void nextEl.offsetWidth;
+
+  // Smoothly glide incoming card from RIGHT into center screen
+  nextEl.style.transition = "";
+  nextEl.style.transform = "translateX(0px) translateZ(0px) rotateY(0deg) rotateZ(0deg) scale(1)";
   nextEl.style.opacity = "1";
   nextEl.style.filter = "blur(0px)";
   nextEl.classList.add("active");
 
   currentSlideId = targetStr;
-  updatePanoramicParallax(stepDelta);
+
+  // Advance or rewind panorama across full actual image width
+  const stepFraction = (nextIdx - prevIdx) / (SLIDE_ORDER.length - 1);
+  panoramaProgress = Math.max(0, Math.min(1, panoramaProgress + stepFraction));
+  updatePanoramicScroll();
 
   setTimeout(() => {
     currentEl.style.transform = "";
     currentEl.style.opacity = "";
     currentEl.style.filter = "";
     isTransitioning = false;
-  }, 4500);
+  }, 4200);
 }
 
-function updatePanoramicParallax(stepDelta) {
-  panoramaOffset = Math.max(0, Math.min(1, panoramaOffset + stepDelta * 0.08));
+/* =========================================================
+   DYNAMIC END-OF-IMAGE PANORAMIC SCROLL (NO 3312px LIMIT)
+   ========================================================= */
+function updatePanoramicScroll() {
+  const viewportWidth = window.innerWidth;
 
   document.querySelectorAll(".pano-layer").forEach(layer => {
-    const speed = parseFloat(layer.getAttribute("data-speed"));
-    const shiftPercent = -(panoramaOffset * speed * 100);
-    layer.style.transform = `translate3d(${shiftPercent}%, 0, 0)`;
+    const img = layer.querySelector("img");
+    const layerWidth = (img && img.offsetWidth > viewportWidth) ? img.offsetWidth : layer.offsetWidth;
+    const maxScrollPx = Math.max(0, layerWidth - viewportWidth);
+    const speed = parseFloat(layer.getAttribute("data-speed")) || 1;
+
+    // Scales smoothly up to the exact right edge of each image
+    const effectiveProgress = Math.min(1, panoramaProgress * (0.4 + speed * 0.6));
+    const translatePx = -(effectiveProgress * maxScrollPx);
+
+    layer.style.transform = `translate3d(${translatePx}px, 0, 0)`;
   });
 }
 
 /* =========================================================
-   CHECKPOINT 1 ROUTING (NO LOGGING)
+   CHECKPOINT 1 ROUTING
    ========================================================= */
 function handleCheckpoint1(trusted) {
   if (trusted) {
     tookSkepticPath = false;
-    goToSlide(12); // Skip proof slides 8-11 and jump to Hardware Kit
+    goToSlide(12);
   } else {
     tookSkepticPath = true;
-    goToSlide(8);  // Route through 4 proof slides (8, 9, 10, 11)
+    goToSlide(8);
   }
 }
 
@@ -98,14 +117,22 @@ document.getElementById("themeToggle").addEventListener("click", () => {
     html.setAttribute("data-theme", "night");
     document.getElementById("themeIcon").textContent = "🌙";
   }
+  updatePanoramicScroll();
 });
 
 function resetJourney() {
   tookSkepticPath = false;
-  panoramaOffset = 0;
-  updatePanoramicParallax(0);
+  panoramaProgress = 0;
+  updatePanoramicScroll();
   goToSlide(1);
 }
+
+// Recalculate panoramic boundaries once images finish loading or window resizes
+window.addEventListener("load", updatePanoramicScroll);
+window.addEventListener("resize", updatePanoramicScroll);
+document.querySelectorAll(".pano-layer img").forEach(img => {
+  img.addEventListener("load", updatePanoramicScroll);
+});
 
 // Lock wheel scrolling to preserve 3D stage
 window.addEventListener("wheel", e => e.preventDefault(), { passive: false });
