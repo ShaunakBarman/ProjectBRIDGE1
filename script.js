@@ -1,5 +1,5 @@
 /* =========================================================
-   PROJECT BRIDGE — FOREGROUND TREE WIPE & FULL-PAN ENGINE
+   PROJECT BRIDGE — SMOOTH PROPORTIONAL PARALLAX & WIPE
    ========================================================= */
 
 const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "11", "12", "13", "14", "cp2", "15"];
@@ -7,7 +7,7 @@ const SLIDE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "cp1", "8", "9", "10", "
 let currentSlideId = "1";
 let isTransitioning = false;
 let tookSkepticPath = false;
-let panoramaProgress = 0; // Normalized 0.0 (start of image) to 1.0 (exact right edge of image)
+let panoramaProgress = 0;
 
 /* =========================================================
    3D SLIDE TRANSITION (EXIT LEFT / ENTER FROM RIGHT)
@@ -24,24 +24,21 @@ function goToSlide(targetId) {
 
   const prevIdx = SLIDE_ORDER.indexOf(currentSlideId);
   const nextIdx = SLIDE_ORDER.indexOf(targetStr);
-  const isMovingForward = nextIdx > prevIdx;
 
-  // Outgoing card ALWAYS exits to the LEFT into 3D depth
+  // Outgoing card exits left
   currentEl.classList.remove("active");
   currentEl.style.transform = "translateX(-140vw) translateZ(-900px) rotateY(45deg) rotateZ(-12deg) scale(0.45)";
   currentEl.style.opacity = "0";
   currentEl.style.filter = "blur(14px)";
 
-  // Position incoming card off-screen to the RIGHT before animating in
+  // Incoming card starts from right
   nextEl.style.transition = "none";
   nextEl.style.transform = "translateX(135vw) translateZ(-600px) rotateY(-35deg) scale(0.75)";
   nextEl.style.opacity = "0";
   nextEl.style.filter = "blur(12px)";
 
-  // Force reflow so browser registers the right-side starting point
   void nextEl.offsetWidth;
 
-  // Smoothly glide incoming card from RIGHT into center screen
   nextEl.style.transition = "";
   nextEl.style.transform = "translateX(0px) translateZ(0px) rotateY(0deg) rotateZ(0deg) scale(1)";
   nextEl.style.opacity = "1";
@@ -50,7 +47,7 @@ function goToSlide(targetId) {
 
   currentSlideId = targetStr;
 
-  // Advance or rewind panorama across full actual image width
+  // Smooth synchronized panorama progress calculation
   const stepFraction = (nextIdx - prevIdx) / (SLIDE_ORDER.length - 1);
   panoramaProgress = Math.max(0, Math.min(1, panoramaProgress + stepFraction));
   updatePanoramicScroll();
@@ -64,26 +61,24 @@ function goToSlide(targetId) {
 }
 
 /* =========================================================
-   DYNAMIC END-OF-IMAGE PANORAMIC SCROLL (NO 3312px LIMIT)
+   SMOOTH PROPORTIONAL PANORAMIC SCROLL
    ========================================================= */
-/* REPLACE updatePanoramicScroll IN script.js WITH THIS */
 function updatePanoramicScroll() {
   const viewportWidth = window.innerWidth;
 
   document.querySelectorAll(".pano-layer").forEach(layer => {
     const speed = parseFloat(layer.getAttribute("data-speed")) || 1;
 
-    // If it's a repeating background layer (like trees-near / clouds-near), loop via background-position-X
-    if (layer.style.backgroundImage) {
-      const shiftPx = panoramaProgress * speed * 2400; // Multiplier controls pan speed
+    if (layer.classList.contains("fg-pano-layer")) {
+      // Infinite repeating foreground layer
+      const shiftPx = panoramaProgress * speed * 1800;
       layer.style.backgroundPositionX = `${-shiftPx}px`;
     } else {
-      // Standard panoramic image scrolling
+      // Standard panoramic image layer
       const img = layer.querySelector("img");
       const layerWidth = (img && img.offsetWidth > viewportWidth) ? img.offsetWidth : layer.offsetWidth;
       const maxScrollPx = Math.max(0, layerWidth - viewportWidth);
-      const effectiveProgress = Math.min(1, panoramaProgress * (0.4 + speed * 0.6));
-      const translatePx = -(effectiveProgress * maxScrollPx);
+      const translatePx = -(panoramaProgress * speed * maxScrollPx);
       layer.style.transform = `translate3d(${translatePx}px, 0, 0)`;
     }
   });
@@ -133,12 +128,10 @@ function resetJourney() {
   goToSlide(1);
 }
 
-// Recalculate panoramic boundaries once images finish loading or window resizes
 window.addEventListener("load", updatePanoramicScroll);
 window.addEventListener("resize", updatePanoramicScroll);
 document.querySelectorAll(".pano-layer img").forEach(img => {
   img.addEventListener("load", updatePanoramicScroll);
 });
 
-// Lock wheel scrolling to preserve 3D stage
 window.addEventListener("wheel", e => e.preventDefault(), { passive: false });
