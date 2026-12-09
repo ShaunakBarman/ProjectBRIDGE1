@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img">
+  <rect width="720" height="420" rx="24" fill="#0b1830"/>
+  <path d="M225 138 Q352 50 495 143 M505 194 Q485 310 366 330 M329 330 Q210 302 194 198" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-dasharray="11 10"/>
+  <path d="M478 127 L507 142 L481 160 M369 302 L363 333 L393 322 M214 211 L190 190 L218 178" fill="#38bdf8"/>
+  <circle cx="190" cy="165" r="76" fill="#123d49" stroke="#38bdf8" stroke-width="4"/>
+  <circle cx="510" cy="165" r="76" fill="#1c4438" stroke="#34d399" stroke-width="4"/>
+  <circle cx="350" cy="310" r="76" fill="#463916" stroke="#fbbf24" stroke-width="4"/>
+  <path d="M160 177 H220 M171 158 H209 M176 140 H204 M174 192 H206" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"/>
+  <path d="M483 177 Q510 126 537 177 M490 182 H530 M510 138 V190" fill="none" stroke="#bbf7d0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M321 317 L350 290 L379 317 V342 H321Z M337 343 V323 H350 V343" fill="#fef3c7"/>
+  <text x="190" y="265" fill="#f8fafc" font-family="sans-serif" font-size="18" text-anchor="middle">BRIDGE team</text>
+  <text x="510" y="265" fill="#f8fafc" font-family="sans-serif" font-size="18" text-anchor="middle">partner bank</text>
+  <text x="350" y="410" fill="#f8fafc" font-family="sans-serif" font-size="18" text-anchor="middle">farmer</text>
+</svg>

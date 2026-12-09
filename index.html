@@ -60,6 +60,12 @@
       <!-- SLIDE 3: FULL-PAGE CASE STUDY 2 (ZIMBABWE) -->
       <section class="card-3d fullscreen-photo" data-slide="3">
         <img class="full-bg-img" src="assets/slide3.png" alt="Zimbabwe Case Study" onerror="this.style.display='none'" />
+        <div class="case-explore" aria-label="Explore the Zimbabwe case study">
+          <span>Explore this case</span>
+          <button class="btn btn-glass" type="button" data-explore-title="2016: severe drought" data-explore-detail="The case study highlights how a season with too little rain can destroy a harvest. A local sensor can give farmers an earlier, field-level signal to help plan around changing conditions." data-explore-image="assets/slide3.png" data-explore-alt="Zimbabwe case study showing the 2016 drought and crop loss" data-explore-position="left bottom">2016 drought</button>
+          <button class="btn btn-glass" type="button" data-explore-title="2017: record rainfall" data-explore-detail="The following season brought the opposite risk: too much rain. The case study's key point is that farmers need timely local measurements, not just a broad seasonal average." data-explore-image="assets/slide3.png" data-explore-alt="Zimbabwe case study showing 2017 flooding and waterlogged fields" data-explore-position="right bottom">2017 floods</button>
+          <button class="btn btn-glass" type="button" data-explore-title="The uncertainty between seasons" data-explore-detail="A severe drought followed by record rainfall illustrates why a single broad forecast is not enough. BRIDGE is designed to make conditions at the field visible as they change." data-explore-image="assets/slide3.png" data-explore-alt="Zimbabwe case study graphic comparing crop-loss outcomes across seasons" data-explore-position="center bottom">Why local data?</button>
+        </div>
         <div class="floating-nav bottom-right">
           <button class="btn btn-glass" onclick="goToSlide(2)">← Back</button>
           <button class="btn btn-primary" onclick="goToSlide(4)">Next Slide ➔</button>
@@ -419,6 +425,7 @@
       <section class="card-3d fullscreen-photo" data-slide="15">
         <img class="full-bg-img" src="assets/slide14.png" alt="Thanks - Rigved Sharma, Shaunak Barman, Jiya Rao" onerror="this.style.display='none'" />
         <div class="floating-nav bottom-right">
+          <button class="btn btn-glass" type="button" data-explore-title="Meet the Project BRIDGE team" data-explore-detail="Project BRIDGE was created by Rigved Sharma, Shaunak Barman, and Jiya Rao. Thank you for taking the time to explore the project and share feedback." data-explore-image="assets/slide14.png" data-explore-alt="Project BRIDGE closing slide with the team names">Meet the team</button>
           <button class="btn btn-glass" onclick="resetJourney()">↺ Restart Journey</button>
         </div>
       </section>
@@ -430,6 +437,20 @@
   <div class="sliding-foreground-stage">
     <div class="sliding-trunk" id="slidingTrunk"></div>
   </div>
+
+  <dialog class="explore-dialog" id="exploreDialog" aria-labelledby="exploreTitle" aria-describedby="exploreDetail">
+    <form method="dialog" class="explore-dialog-close">
+      <button class="btn btn-glass" aria-label="Close details">✕</button>
+    </form>
+    <div class="explore-dialog-content">
+      <img id="exploreImage" alt="" />
+      <div>
+        <span class="badge accent-badge">A closer look</span>
+        <h2 id="exploreTitle"></h2>
+        <p id="exploreDetail" class="body-txt"></p>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
