@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img">
+  <rect width="720" height="420" rx="24" fill="#0b1830"/>
+  <path d="M0 330 Q180 285 355 328 T720 315 V420 H0Z" fill="#31533b"/>
+  <rect x="262" y="164" width="196" height="126" rx="18" fill="#123d55" stroke="#38bdf8" stroke-width="6"/>
+  <rect x="285" y="185" width="60" height="50" rx="8" fill="#34d399"/>
+  <path d="M360 192 H429 M360 213 H429 M360 234 H412" stroke="#bae6fd" stroke-width="8" stroke-linecap="round"/>
+  <path d="M292 290 V343 M425 290 V343" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M105 93 L228 116 L205 194 L82 171Z" fill="#0f3154" stroke="#7dd3fc" stroke-width="5"/>
+  <path d="M112 110 L215 130 M103 137 L207 157 M94 163 L199 182 M148 101 L128 180 M185 108 L164 187" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M164 194 L284 224" stroke="#7dd3fc" stroke-width="5" stroke-dasharray="8 8"/>
+  <path d="M542 101 V311 M510 127 H573 M542 127 L568 100 M542 127 L517 100" fill="none" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="542" cy="182" r="22" fill="#fbbf24"/>
+  <path d="M542 203 V312" stroke="#f87171" stroke-width="6"/>
+  <path d="M458 223 H520" stroke="#7dd3fc" stroke-width="5" stroke-dasharray="8 8"/>
+  <text x="153" y="225" fill="#f8fafc" font-family="sans-serif" font-size="17" text-anchor="middle">solar power</text>
+  <text x="360" y="325" fill="#f8fafc" font-family="sans-serif" font-size="17" text-anchor="middle">controller</text>
+  <text x="542" y="350" fill="#f8fafc" font-family="sans-serif" font-size="17" text-anchor="middle">field sensors</text>
+</svg>

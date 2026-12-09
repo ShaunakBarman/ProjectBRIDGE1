@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b2142"/>
+      <stop offset="1" stop-color="#173d56"/>
+    </linearGradient>
+    <linearGradient id="soil" x2="0" y2="1">
+      <stop stop-color="#795b3d"/>
+      <stop offset="1" stop-color="#3b342d"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="24" fill="url(#sky)"/>
+  <circle cx="590" cy="82" r="36" fill="#fbbf24"/>
+  <path d="M0 255 Q120 205 240 255 T480 250 T720 245 V420 H0Z" fill="#2f7457"/>
+  <path d="M0 310 Q170 275 340 315 T720 300 V420 H0Z" fill="url(#soil)"/>
+  <path d="M95 278 Q112 215 128 278 M150 282 Q166 212 184 282 M560 270 Q576 205 594 270" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round"/>
+  <path d="M126 205 V315 M126 214 H177 M177 214 V237" fill="none" stroke="#dbeafe" stroke-width="8" stroke-linecap="round"/>
+  <rect x="160" y="229" width="38" height="34" rx="7" fill="#38bdf8" stroke="#e0f2fe" stroke-width="4"/>
+  <path d="M126 315 V352 M126 352 L107 372 M126 352 L145 372" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="126" cy="352" r="8" fill="#f87171"/>
+  <path d="M212 224 Q232 207 252 224 M219 236 Q232 225 245 236" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M336 307 V350 M370 302 V350 M404 306 V350 M438 300 V350" stroke="#fbbf24" stroke-width="5" stroke-dasharray="7 8" opacity=".8"/>
+  <text x="126" y="395" fill="#f8fafc" font-family="sans-serif" font-size="18" text-anchor="middle">soil probe</text>
+  <text x="360" y="395" fill="#f8fafc" font-family="sans-serif" font-size="18" text-anchor="middle">field-level readings</text>
+</svg>
